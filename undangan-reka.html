@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Reynold & Reka</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= VARIABLES ================= */
+        :root {
+            --maroon: #5A0E24;
+            --beige: #FAEAB1;
+            --dark-bg: #0F0E0E;
+            --dark-trans: rgba(15, 14, 14, 0.7);
+            --maroon-trans: rgba(90, 14, 36, 0.85);
+            
+            --font-serif: 'Cinzel', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--beige);
+            color: var(--maroon);
+            overflow-x: hidden;
+        }
+
+        /* ================= GORGA PATTERN & BORDERS ================= */
+        /* Pola geometris modern terinspirasi motif Batak */
+        .gorga-bg {
+            background-color: var(--maroon);
+            background-image: 
+                linear-gradient(45deg, var(--maroon-trans) 25%, transparent 25%, transparent 75%, var(--maroon-trans) 75%, var(--maroon-trans)), 
+                linear-gradient(45deg, var(--maroon-trans) 25%, transparent 25%, transparent 75%, var(--maroon-trans) 75%, var(--maroon-trans));
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            position: relative;
+        }
+        
+        .gorga-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--dark-trans);
+            z-index: 0;
+        }
+
+        .gorga-border-top, .gorga-border-bottom {
+            height: 15px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--maroon),
+                var(--maroon) 10px,
+                var(--beige) 10px,
+                var(--beige) 20px
+            );
+            border-top: 2px solid var(--beige);
+            border-bottom: 2px solid var(--beige);
+        }
+
+        /* ================= COVER SECTION ================= */
+        #cover {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(135deg, #1a040a 0%, var(--maroon) 100%);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .cover-content {
+            text-align: center; color: var(--beige);
+            background: rgba(15, 14, 14, 0.4);
+            padding: 50px 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(250, 234, 177, 0.4);
+            backdrop-filter: blur(8px);
+            width: 90%; max-width: 400px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .logo-rr {
+            font-family: var(--font-serif);
+            font-size: 3rem; color: var(--beige);
+            border: 2px solid var(--beige);
+            width: 90px; height: 90px; line-height: 86px;
+            border-radius: 50%; margin: 0 auto 20px auto;
+            position: relative;
+            background: var(--dark-bg);
+        }
+
+        .cover-content h1 {
+            font-family: var(--font-script); font-size: 3.5rem;
+            margin-bottom: 5px; color: var(--beige);
+        }
+
+        .guest-box {
+            background: var(--maroon-trans);
+            padding: 15px; border-radius: 10px;
+            margin: 20px 0; border: 1px solid var(--beige);
+        }
+
+        .btn-gold {
+            background: transparent; color: var(--beige);
+            border: 1px solid var(--beige);
+            padding: 12px 30px; font-family: var(--font-serif);
+            border-radius: 30px; cursor: pointer; transition: 0.3s;
+            margin-top: 15px; letter-spacing: 1px;
+            display: inline-block; text-decoration: none;
+        }
+
+        .btn-gold:hover { background: var(--beige); color: var(--maroon); }
+
+        /* ================= MAIN LAYOUT ================= */
+        #main-content { display: none; opacity: 0; transition: opacity 1s; }
+        section { padding: 80px 20px; text-align: center; position: relative; z-index: 1; }
+        
+        .title {
+            font-family: var(--font-script); font-size: 3rem;
+            margin-bottom: 15px; color: var(--maroon);
+        }
+
+        .gorga-bg .title { color: var(--beige); }
+
+        /* ================= COUPLE SECTION ================= */
+        .couple-wrapper {
+            display: flex; flex-direction: column; gap: 40px; align-items: center;
+        }
+
+        .person-card {
+            background: var(--beige);
+            border: 1px solid var(--maroon);
+            padding: 30px; border-radius: 150px 150px 15px 15px;
+            width: 100%; max-width: 320px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .photo-placeholder {
+            width: 100%; height: 250px;
+            background: #d4c19c;
+            border-radius: 130px 130px 0 0;
+            margin-bottom: 20px;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--maroon); font-size: 0.9rem; border: 2px solid var(--maroon);
+        }
+
+        .person-card h3 { font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 10px; color: var(--maroon); }
+        .and-symbol { font-family: var(--font-script); font-size: 4rem; color: var(--beige); }
+
+        /* ================= EVENT & COUNTDOWN ================= */
+        .countdown-container {
+            display: flex; justify-content: center; gap: 15px; margin: 30px 0;
+        }
+
+        .time-box {
+            background: var(--maroon); color: var(--beige);
+            padding: 15px; border-radius: 10px; min-width: 70px;
+            border: 1px solid var(--beige);
+        }
+
+        .time-box span { display: block; font-size: 1.5rem; font-family: var(--font-serif); font-weight: bold; }
+        .time-box small { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        .event-card {
+            background: #fff; border: 1px solid var(--maroon);
+            padding: 40px 20px; border-radius: 15px; max-width: 400px;
+            margin: 0 auto 30px auto; box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .event-card h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 15px; color: var(--maroon); }
+
+        /* ================= WEDDING GIFT ================= */
+        .gift-box {
+            background: var(--dark-bg); color: var(--beige);
+            padding: 30px; border-radius: 15px; max-width: 400px;
+            margin: 20px auto; border: 1px solid var(--beige);
+        }
+
+        /* ================= RSVP FORM ================= */
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-control {
+            width: 100%; padding: 12px;
+            border: 1px solid var(--maroon); border-radius: 8px;
+            background: transparent; color: var(--maroon); font-family: var(--font-sans);
+        }
+        .form-control:focus { outline: none; box-shadow: 0 0 5px var(--maroon); }
+
+        /* ================= MUSIC BTN ================= */
+        .music-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--maroon); color: var(--beige);
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.2rem; cursor: pointer; z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 1px solid var(--beige);
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .fade-in { opacity: 0; transform: translateY(40px); transition: 1s all ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (min-width: 768px) {
+            .couple-wrapper { flex-direction: row; justify-content: center; }
+            .event-wrapper { display: flex; justify-content: center; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COVER -->
+    <div id="cover">
+        <div class="cover-content">
+            <div class="logo-rr">RR</div>
+            <p style="font-size: 0.9rem; letter-spacing: 2px;">THE WEDDING OF</p>
+            <h1>Reynold & Reka</h1>
+            <div class="guest-box">
+                <p style="font-size: 0.8rem; margin-bottom: 5px;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                <h3 style="font-family: var(--font-serif); font-size: 1.2rem;">Rere Panjaitan & Calon Suami</h3>
+            </div>
+            <button class="btn-gold" onclick="openInvite()"><i class="fas fa-envelope-open"></i> Buka Undangan</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content">
+        
+        <!-- Music Button -->
+        <div class="music-btn" id="musicToggle" onclick="toggleMusic()">
+            <i class="fas fa-compact-disc"></i>
+        </div>
+        
+        <!-- Audio Element (Placeholder) -->
+        <audio id="bgMusic" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- QUOTE SECTION -->
+        <section style="background: var(--beige);">
+            <div class="fade-in" style="max-width: 600px; margin: auto;">
+                <div class="logo-rr" style="border-color: var(--maroon); color: var(--maroon); background: transparent; transform: scale(0.7);">RR</div>
+                <p style="font-style: italic; margin-bottom: 20px; line-height: 1.8;">
+                    "Sebab itu seorang laki-laki akan meninggalkan ayahnya dan ibunya dan bersatu dengan istrinya, sehingga keduanya menjadi satu daging."<br>
+                    <strong>— Kejadian 2:24 —</strong>
+                </p>
+                <p style="font-size: 0.9rem; line-height: 1.6;">Dengan penuh rasa syukur atas karunia Tuhan Yesus Kristus, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan putra-putri kami.</p>
+            </div>
+        </section>
+
+        <div class="gorga-border-top"></div>
+
+        <!-- COUPLE SECTION -->
+        <section class="gorga-bg">
+            <h2 class="title fade-in">Mempelai</h2>
+            <div class="couple-wrapper fade-in">
+                <!-- Groom -->
+                <div class="person-card">
+                    <div class="photo-placeholder">Foto Pria</div>
+                    <h3>Reynold Apriadi Napitupulu, S.H.</h3>
+                    <p style="font-size: 0.8rem; line-height: 1.5; color: var(--maroon);">Putra dari<br>Bapak [Nama Ayah] & Ibu [Nama Ibu]</p>
+                </div>
+
+                <div class="and-symbol fade-in">&</div>
+
+                <!-- Bride -->
+                <div class="person-card">
+                    <div class="photo-placeholder">Foto Wanita</div>
+                    <h3>Reka Christian Panjaitan, Amd.Kep.</h3>
+                    <p style="font-size: 0.8rem; line-height: 1.5; color: var(--maroon);">Putri dari<br>Bapak [Nama Ayah] & Ibu [Nama Ibu]</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="gorga-border-bottom"></div>
+
+        <!-- EVENT SECTION -->
+        <section style="background: var(--beige);">
+            <h2 class="title fade-in">Detail Acara</h2>
+            <p class="fade-in" style="margin-bottom: 30px;">Acara pernikahan akan diselenggarakan pada Bulan Desember 2026. Menuju hari bahagia:</p>
+            
+            <!-- Countdown -->
+            <div class="countdown-container fade-in" id="countdown">
+                <div class="time-box"><span id="days">00</span><small>Hari</small></div>
+                <div class="time-box"><span id="hours">00</span><small>Jam</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>Menit</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>Detik</small></div>
+            </div>
+
+            <div class="event-wrapper">
+                <div class="event-card fade-in">
+                    <i class="fas fa-church" style="font-size: 2rem; color: var(--maroon); margin-bottom: 15px;"></i>
+                    <h3>Pemberkatan Nikah</h3>
+                    <p><strong>Sabtu, [Tgl] Desember 2026</strong><br>09:00 WIB - Selesai</p>
+                    <p style="font-size: 0.85rem; margin: 15px 0;"><strong>HKBP [Nama Gereja]</strong><br>Jl. [Alamat Gereja Lengkap]</p>
+                    <a href="#" class="btn-gold" style="color: var(--maroon); border-color: var(--maroon); font-size: 0.8rem;"><i class="fas fa-map-marker-alt"></i> Buka Peta</a>
+                </div>
+
+                <div class="event-card fade-in">
+                    <i class="fas fa-glass-cheers" style="font-size: 2rem; color: var(--maroon); margin-bottom: 15px;"></i>
+                    <h3>Ulaon Unjuk / Resepsi</h3>
+                    <p><strong>Sabtu, [Tgl] Desember 2026</strong><br>12:00 WIB - Selesai</p>
+                    <p style="font-size: 0.85rem; margin: 15px 0;"><strong>Gedung Sopo [Nama]</strong><br>Jl. [Alamat Gedung Lengkap]</p>
+                    <a href="#" class="btn-gold" style="color: var(--maroon); border-color: var(--maroon); font-size: 0.8rem;"><i class="fas fa-map-marker-alt"></i> Buka Peta</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- WEDDING GIFT -->
+        <section class="gorga-bg">
+            <div class="fade-in" style="color: var(--beige);">
+                <i class="fas fa-gift" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                <h2 class="title">Wedding Gift</h2>
+                <p style="font-size: 0.9rem; max-width: 500px; margin: 0 auto 30px auto;">Doa restu Anda merupakan karunia yang sangat berarti. Namun jika Anda bermaksud memberikan tanda kasih, dapat melalui fitur di bawah ini:</p>
+                
+                <div class="gift-box">
+                    <h3 style="font-family: var(--font-serif); margin-bottom: 10px;">BCA</h3>
+                    <p style="font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 5px;" id="rek1">1234567890</p>
+                    <p style="font-size: 0.8rem; margin-bottom: 15px;">a.n Reynold Apriadi Napitupulu</p>
+                    <button class="btn-gold" style="padding: 8px 20px; font-size: 0.8rem;" onclick="copyRek('rek1')">Salin Rekening</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP & WISHES -->
+        <section style="background: var(--beige);">
+            <h2 class="title fade-in">Buku Tamu</h2>
+            <div class="event-card fade-in" style="max-width: 500px; text-align: left;">
+                <form>
+                    <div class="form-group">
+                        <label style="font-size: 0.9rem; font-weight: 600;">Nama Lengkap</label>
+                        <input type="text" class="form-control" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.9rem; font-weight: 600;">Kehadiran</label>
+                        <select class="form-control">
+                            <option>Hadir</option>
+                            <option>Tidak Hadir</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.9rem; font-weight: 600;">Ucapan & Doa</label>
+                        <textarea class="form-control" rows="4" placeholder="Tulis doa untuk mempelai..." required></textarea>
+                    </div>
+                    <button type="button" class="btn-gold" style="width: 100%; background: var(--maroon); border: none;">Kirim Ucapan</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <section class="gorga-bg" style="padding: 40px 20px;">
+            <div class="logo-rr" style="transform: scale(0.6); margin-bottom: 10px;">RR</div>
+            <p style="color: var(--beige); font-size: 0.8rem; letter-spacing: 1px;">Kami yang berbahagia,</p>
+            <h2 class="title" style="color: var(--beige); font-size: 2rem; margin-top: 10px;">Reynold & Reka</h2>
+        </section>
+
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+    <script>
+        // Buka Undangan & Play Music
+        function openInvite() {
+            document.getElementById('cover').style.transform = 'translateY(-100vh)';
+            setTimeout(() => {
+                const main = document.getElementById('main-content');
+                main.style.display = 'block';
+                setTimeout(() => main.style.opacity = '1', 50);
+                observeFadeIn();
+                playMusic();
+            }, 800);
+        }
+
+        // Animasi Scroll
+        function observeFadeIn() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+
+        // Music Control
+        let isPlaying = false;
+        const audio = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicToggle');
+
+        function playMusic() {
+            audio.play();
+            isPlaying = true;
+            musicBtn.style.animationPlayState = 'running';
+        }
+
+        function toggleMusic() {
+            if(isPlaying) {
+                audio.pause();
+                musicBtn.style.animationPlayState = 'paused';
+            } else {
+                audio.play();
+                musicBtn.style.animationPlayState = 'running';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Salin Rekening
+        function copyRek(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text);
+            alert("Nomor rekening berhasil disalin!");
+        }
+
+        // Countdown Timer (Target: 1 Des 2026 sebagai contoh)
+        const countDownDate = new Date("Dec 1, 2026 09:00:00").getTime();
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0"+days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0"+hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0"+minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0"+seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "<b>Acara Sedang Berlangsung</b>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
